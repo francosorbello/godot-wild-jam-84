@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AgentData" load_steps=2 format=3 uid="uid://ctw5kywqvkqdt"]
+
+[ext_resource type="Script" uid="uid://boxh3fdyurppc" path="res://characters/agents/agent_data.gd" id="1_itk72"]
+
+[resource]
+script = ExtResource("1_itk72")
+mass = 0.6
+speed = 5.0
+max_speed = 100.0
+max_force = 100.0
+radius = 5.0
+metadata/_custom_type_script = "uid://boxh3fdyurppc"

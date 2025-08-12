@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://di88l2wdlic16"]
+
+[ext_resource type="Script" uid="uid://cn2kw3uu4psls" path="res://mouse_visuals/mouse_visuals.gd" id="1_83hau"]
+[ext_resource type="Texture2D" uid="uid://uynwjwvqnohp" path="res://mouse_visuals/click.png" id="2_s2uci"]
+
+[node name="MouseVisuals" type="Node"]
+script = ExtResource("1_83hau")
+
+[node name="ClickSprite" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0.556863)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_s2uci")
+
+[node name="MousePosGetter" type="Node2D" parent="."]

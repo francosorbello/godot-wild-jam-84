@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://dm0xnanmirydb"]
+
+[ext_resource type="Script" uid="uid://cq2rxij4ylakr" path="res://globals/global.gd" id="1_mqaw6"]
+[ext_resource type="Script" uid="uid://jidd35a2h105" path="res://globals/agent_manager.gd" id="2_lyb5f"]
+
+[node name="Global" type="Node"]
+script = ExtResource("1_mqaw6")
+
+[node name="AgentManager" type="Node" parent="."]
+script = ExtResource("2_lyb5f")

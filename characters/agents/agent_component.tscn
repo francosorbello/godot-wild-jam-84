@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cvcq4v6ileabk"]
+
+[ext_resource type="Script" uid="uid://vp4x50be18lu" path="res://characters/agents/agent_component.gd" id="1_8cui1"]
+
+[node name="AgentComponent" type="Node"]
+script = ExtResource("1_8cui1")

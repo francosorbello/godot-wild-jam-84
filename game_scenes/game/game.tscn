@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://ddj106f5l4lyv"]
+
+[ext_resource type="PackedScene" uid="uid://c5tbssq544rpp" path="res://characters/bee/bee.tscn" id="1_adr3e"]
+[ext_resource type="PackedScene" uid="uid://di88l2wdlic16" path="res://mouse_visuals/mouse_visuals.tscn" id="2_5pn16"]
+
+[node name="Game" type="Node"]
+
+[node name="Bee" parent="." instance=ExtResource("1_adr3e")]
+
+[node name="Bee2" parent="." instance=ExtResource("1_adr3e")]
+position = Vector2(372, 86)
+
+[node name="Bee3" parent="." instance=ExtResource("1_adr3e")]
+position = Vector2(57, 109)
+
+[node name="Bee4" parent="." instance=ExtResource("1_adr3e")]
+position = Vector2(11, 177)
+
+[node name="MouseVisuals" parent="." instance=ExtResource("2_5pn16")]
