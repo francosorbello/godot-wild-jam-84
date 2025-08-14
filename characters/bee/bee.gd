@@ -14,3 +14,9 @@ func flip_to_target(target_pos : Vector2):
 
 # func _draw():
 #     draw_circle(Vector2.ZERO,$StateMachine/SeekingState.agent_data.radius,Color.WHITE,false)    
+
+func play_run():
+    $AnimationPlayer.play("run")
+
+func play_idle():
+    $AnimationPlayer.play("idle")

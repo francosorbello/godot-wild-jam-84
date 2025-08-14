@@ -83,6 +83,8 @@ const DEFAULT_MAX = 100
 ## Additional [Modifer] applied to [HealthActionType.Enum].
 @export var modifiers: Dictionary[HealthActionType.Enum, HealthModifier] = {}
 
+@export_group("Debug")
+@export var debug_messages : bool = false
 
 ## Returns [color=orange]true[/color] when not alive.
 func is_dead() -> bool:
@@ -176,53 +178,62 @@ func heal(amount: int, incrementer: int = 0, multiplier: float = 1.0, type: Heal
 ## Apply the specified amount of damage if damageable and not dead.
 func _damage(mod_ac: HealthModifiedAction) -> void:
 	if not damageable:
-		print_debug("%s cannot be damaged" % entity)
+		if debug_messages:
+			print_debug("%s cannot be damaged" % entity)
 		not_damageable.emit(entity)
 		return
 	
 	if is_dead():
-		print_debug("%s is already dead" % entity)
+		if debug_messages:
+			print_debug("%s is already dead" % entity)
 		already_dead.emit(entity)
 		return
 	
 	var applied := clampi(roundi((mod_ac.amount + mod_ac.incrementer) * mod_ac.multiplier), 0, current)
 	if applied == current and not killable:
-		print_debug("%s is not killable" % entity)
+		if debug_messages:
+			print_debug("%s is not killable" % entity)
 		not_killable.emit(entity)
 		return
 
 	var is_first_hit := is_full() and applied > 0
 	current -= applied
-	print_debug(
-		"%s affect=%s type=%s amount=%d incrementer=%d multiplier=%0.4f applied=%d current=%d"
-		% [entity, Affect.find_key(mod_ac.affect), HealthActionType.Enum.find_key(mod_ac.type), mod_ac.amount, mod_ac.incrementer, mod_ac.multiplier, applied, current]
-	)
+	if debug_messages:
+		print_debug(
+			"%s affect=%s type=%s amount=%d incrementer=%d multiplier=%0.4f applied=%d current=%d"
+			% [entity, Affect.find_key(mod_ac.affect), HealthActionType.Enum.find_key(mod_ac.type), mod_ac.amount, mod_ac.incrementer, mod_ac.multiplier, applied, current]
+		)
 	damaged.emit(entity, mod_ac.type, mod_ac.amount, mod_ac.incrementer, mod_ac.multiplier, applied)
 	action_applied.emit(mod_ac, applied)
 	
 	if is_first_hit:
-		print_debug("%s first hit" % entity)
+		if debug_messages:
+			print_debug("%s first hit" % entity)
 		first_hit.emit(entity)
 	
 	if is_dead():
-		print_debug("%s died" % entity)
+		if debug_messages:
+			print_debug("%s died" % entity)
 		died.emit(entity)
 
 
 ## apply the specified amount of healing if healable, not full, or dead and revivable.
 func _heal(mod_ac: HealthModifiedAction) -> void:
 	if not healable:
-		print_debug("%s is not healable" % entity)
+		if debug_messages:
+			print_debug("%s is not healable" % entity)
 		not_healable.emit(entity)
 		return
 	
 	if is_full():
-		print_debug("%s already has full health" % entity)
+		if debug_messages:
+			print_debug("%s already has full health" % entity)
 		already_full.emit(entity)
 		return
 	
 	if is_dead() and not revivable:
-		print_debug("%s cannot be revived" % entity)
+		if debug_messages:
+			print_debug("%s cannot be revived" % entity)
 		not_revivable.emit(entity)
 		return
 	
@@ -230,19 +241,22 @@ func _heal(mod_ac: HealthModifiedAction) -> void:
 	
 	var applied := clampi(roundi((mod_ac.amount + mod_ac.incrementer) * mod_ac.multiplier), 0, max - current)
 	current += applied
-	print_debug(
-		"%s affect=%s type=%s amount=%d incrementer=%d multiplier=%0.4f applied=%d current=%d"
-		% [entity, Affect.find_key(mod_ac.affect), HealthActionType.Enum.find_key(mod_ac.type), mod_ac.amount, mod_ac.incrementer, mod_ac.multiplier, applied, current]
-	)
+	if debug_messages:
+		print_debug(
+			"%s affect=%s type=%s amount=%d incrementer=%d multiplier=%0.4f applied=%d current=%d"
+			% [entity, Affect.find_key(mod_ac.affect), HealthActionType.Enum.find_key(mod_ac.type), mod_ac.amount, mod_ac.incrementer, mod_ac.multiplier, applied, current]
+		)
 	healed.emit(entity, mod_ac.type, mod_ac.amount, mod_ac.incrementer, mod_ac.multiplier, applied)
 	action_applied.emit(mod_ac, applied)
 	
 	if current == max and applied > 0:
-		print_debug("%s has full health" % entity)
+		if debug_messages:
+			print_debug("%s has full health" % entity)
 		full.emit(entity)
 	
 	if notify_revived:
-		print_debug("%s revived" % entity)
+		if debug_messages:
+			print_debug("%s revived" % entity)
 		revived.emit(entity)
 
 

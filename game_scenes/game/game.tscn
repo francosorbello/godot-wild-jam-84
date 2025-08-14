@@ -1,19 +1,31 @@
-[gd_scene load_steps=3 format=3 uid="uid://ddj106f5l4lyv"]
+[gd_scene load_steps=6 format=3 uid="uid://ddj106f5l4lyv"]
 
-[ext_resource type="PackedScene" uid="uid://c5tbssq544rpp" path="res://characters/bee/bee.tscn" id="1_adr3e"]
+[ext_resource type="PackedScene" uid="uid://dfntkwnfqrie6" path="res://characters/bee/bee_spawner.tscn" id="1_5pn16"]
 [ext_resource type="PackedScene" uid="uid://di88l2wdlic16" path="res://mouse_visuals/mouse_visuals.tscn" id="2_5pn16"]
+[ext_resource type="PackedScene" uid="uid://dpt8mupu22sv7" path="res://game_scenes/game/mouse_follower.tscn" id="4_alcup"]
+[ext_resource type="PackedScene" uid="uid://cn7c32jfw7x6i" path="res://cages/cage.tscn" id="4_sdtlm"]
+[ext_resource type="PackedScene" uid="uid://bbapfxx4cv61w" path="res://maps/forest_1.tscn" id="5_alcup"]
 
 [node name="Game" type="Node"]
 
-[node name="Bee" parent="." instance=ExtResource("1_adr3e")]
+[node name="YSORTED" type="Node2D" parent="."]
+y_sort_enabled = true
 
-[node name="Bee2" parent="." instance=ExtResource("1_adr3e")]
-position = Vector2(372, 86)
+[node name="Forest1" parent="YSORTED" instance=ExtResource("5_alcup")]
 
-[node name="Bee3" parent="." instance=ExtResource("1_adr3e")]
-position = Vector2(57, 109)
+[node name="BeeSpawner" parent="YSORTED" instance=ExtResource("1_5pn16")]
+position = Vector2(260, 656)
+number_to_spawn = 1
 
-[node name="Bee4" parent="." instance=ExtResource("1_adr3e")]
-position = Vector2(11, 177)
+[node name="Cage" parent="YSORTED" instance=ExtResource("4_sdtlm")]
+y_sort_enabled = true
+position = Vector2(356, 719)
 
 [node name="MouseVisuals" parent="." instance=ExtResource("2_5pn16")]
+
+[node name="MouseFollower" parent="." instance=ExtResource("4_alcup")]
+position = Vector2(214, 649)
+
+[node name="Camera2D" type="Camera2D" parent="MouseFollower"]
+position_smoothing_enabled = true
+position_smoothing_speed = 1.0

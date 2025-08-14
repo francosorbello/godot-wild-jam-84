@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://b8ntivg4bvv6o"]
+
+[ext_resource type="PackedScene" uid="uid://bbapfxx4cv61w" path="res://maps/forest_1.tscn" id="1_rnahn"]
+
+[node name="ForestTiles" type="Node2D"]
+
+[node name="Forest1" parent="." instance=ExtResource("1_rnahn")]

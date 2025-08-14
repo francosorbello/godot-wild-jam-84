@@ -1,9 +1,14 @@
 extends AgentState
 
+@export var idle_treshold : float = 1
 var target_position : Vector2
+
+var just_entered : bool = false
 
 func enter():
 	set_target_pos()
+	state_owner.play_run()
+	just_entered = true
 
 func set_target_pos():
 	target_position = $MousePosGetter.get_global_mouse_position()
@@ -21,6 +26,10 @@ func pyhsics_update(delta: float):
 	apply_force(seek_force * 1)
 	
 	super(delta)
+	if not just_entered and velocity.length_squared() < idle_treshold:
+		velocity = Vector2.ZERO
+		state_machine.transition_to("IdleState")
+	just_entered = false
 	
 
 func seek_target(target_pos : Vector2) -> Vector2:
@@ -33,7 +42,7 @@ func seek_target(target_pos : Vector2) -> Vector2:
 		# 	return Vector2.ZERO
 		current_speed = roundi(lerpf(0.0,agent_data.max_speed,distance_to_target/Global.DISTANCE_TRESHOLD))
 		
-	desired_velocity = desired_velocity.normalized() * current_speed
+	desired_velocity = desired_velocity.normalized() * current_speed 
 
 	var steering_force : Vector2 = desired_velocity - velocity
 	steering_force = steering_force.normalized()
@@ -41,7 +50,7 @@ func seek_target(target_pos : Vector2) -> Vector2:
 	return steering_force
 
 func repel_neighbours():
-	var neighbours := Global.agent_manager.agents
+	var neighbours : Array[Agent] = Global.agent_manager.agents
 	
 	if len(neighbours) == 0:
 		return Vector2.ZERO
@@ -62,7 +71,7 @@ func repel_neighbours():
 	if count == 0:
 		return Vector2.ZERO
 	
-	avg_desired_velocity = avg_desired_velocity.normalized() * agent_data.max_speed
+	avg_desired_velocity = avg_desired_velocity.normalized() * agent_data.max_repel_speed
 	#  = avg_desired_velocity/len(neighbours) * agent_data.max_speed
 	var steering_force = avg_desired_velocity - velocity 
 	steering_force.limit_length(agent_data.max_force)

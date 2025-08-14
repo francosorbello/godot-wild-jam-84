@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dpt8mupu22sv7"]
+
+[ext_resource type="Script" uid="uid://cd4l6n8vqh3yr" path="res://game_scenes/game/mouse_follower.gd" id="1_2hl3t"]
+
+[node name="MouseFollower" type="Marker2D"]
+script = ExtResource("1_2hl3t")

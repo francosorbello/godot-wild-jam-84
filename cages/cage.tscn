@@ -1,0 +1,46 @@
+[gd_scene load_steps=6 format=3 uid="uid://cn7c32jfw7x6i"]
+
+[ext_resource type="Texture2D" uid="uid://bpnot7srr7hvg" path="res://sprites/cage.png" id="1_08vc6"]
+[ext_resource type="Script" uid="uid://blray2g7elr0r" path="res://cages/cage.gd" id="1_16yuw"]
+[ext_resource type="PackedScene" uid="uid://c73mqcr27bo0j" path="res://ui/life_bar.tscn" id="2_16yuw"]
+[ext_resource type="Script" uid="uid://dr8bvnfebp76" path="res://addons/health_hitbox_hurtbox/health/health.gd" id="2_rxb46"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2y27j"]
+radius = 17.0
+height = 74.0
+
+[node name="Cage" type="Node2D"]
+script = ExtResource("1_16yuw")
+
+[node name="LifeBar" parent="." node_paths=PackedStringArray("health") instance=ExtResource("2_16yuw")]
+offset_left = -24.0
+offset_top = 44.0
+offset_right = 26.0
+offset_bottom = 64.0
+health = NodePath("../Health")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_08vc6")
+offset = Vector2(0, -33)
+region_rect = Rect2(218.701, 106.5, 69.3, 80.3001)
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2_rxb46")
+healable = false
+revivable = false
+metadata/_custom_type_script = "uid://dr8bvnfebp76"
+
+[node name="CollisionArea" type="Area2D" parent="."]
+position = Vector2(0, -31)
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="CollisionArea"]
+shape = SubResource("CapsuleShape2D_2y27j")
+
+[node name="DamageTimer" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true
+
+[connection signal="died" from="Health" to="." method="_on_health_died"]
+[connection signal="timeout" from="DamageTimer" to="." method="_on_damage_timer_timeout"]

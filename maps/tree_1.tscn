@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://bwgj7svx5pt8w"]
+
+[ext_resource type="Texture2D" uid="uid://vy2c2aei7dxe" path="res://sprites/maps/forest_/forest_ [resources].png" id="1_o4feg"]
+
+[node name="Tree1" type="Sprite2D"]
+z_index = 1
+scale = Vector2(2, 2)
+texture = ExtResource("1_o4feg")
+region_enabled = true
+region_rect = Rect2(18, 23, 12, 23)

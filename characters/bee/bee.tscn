@@ -1,19 +1,86 @@
-[gd_scene load_steps=7 format=3 uid="uid://c5tbssq544rpp"]
+[gd_scene load_steps=18 format=3 uid="uid://c5tbssq544rpp"]
 
 [ext_resource type="Script" uid="uid://y6y8v2biubl2" path="res://characters/bee/bee.gd" id="1_a7e2f"]
-[ext_resource type="Texture2D" uid="uid://c6j43fokswr78" path="res://characters/bees.png" id="1_j64bk"]
 [ext_resource type="Script" uid="uid://di7mg0whufpf1" path="res://addons/ftr_tools/sm/state_machine.gd" id="2_0bm58"]
 [ext_resource type="Script" uid="uid://dqcydkys2vg5i" path="res://characters/bee/states/idle_state.gd" id="3_ndod0"]
 [ext_resource type="Script" uid="uid://js0cvg1iw6li" path="res://characters/bee/states/seeking_state.gd" id="4_yao7u"]
 [ext_resource type="Resource" uid="uid://ctw5kywqvkqdt" path="res://characters/bee/seek_data.tres" id="5_6rr7v"]
+[ext_resource type="Texture2D" uid="uid://brchelwuyvhta" path="res://sprites/characters/dungeonSprites_ v1.4/goblin_/idle_/lIdle_0.png" id="6_5prby"]
+[ext_resource type="Texture2D" uid="uid://b4jbkcmqcmnth" path="res://sprites/characters/dungeonSprites_ v1.4/goblin_/idle_/lIdle_1.png" id="7_gnolr"]
+[ext_resource type="Texture2D" uid="uid://bbf6mmwyyrwqw" path="res://sprites/characters/dungeonSprites_ v1.4/goblin_/idle_/lIdle_2.png" id="8_5ieoo"]
+[ext_resource type="Texture2D" uid="uid://uocppgm0u2sr" path="res://sprites/characters/dungeonSprites_ v1.4/goblin_/idle_/lIdle_3.png" id="9_k48hm"]
+[ext_resource type="Texture2D" uid="uid://dhl0grm1o8dsw" path="res://sprites/characters/dungeonSprites_ v1.4/goblin_/walkRun_/lWalkRun_0.png" id="10_pj683"]
+[ext_resource type="Texture2D" uid="uid://cldphwk50x0ib" path="res://sprites/characters/dungeonSprites_ v1.4/goblin_/walkRun_/lWalkRun_1.png" id="11_gynsv"]
+[ext_resource type="Texture2D" uid="uid://cw7c73srrx0p8" path="res://sprites/characters/dungeonSprites_ v1.4/goblin_/walkRun_/lWalkRun_3.png" id="13_5ieoo"]
+
+[sub_resource type="Animation" id="Animation_a7e2f"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("6_5prby")]
+}
+
+[sub_resource type="Animation" id="Animation_6rr7v"]
+resource_name = "idle"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("6_5prby"), ExtResource("7_gnolr"), ExtResource("8_5ieoo"), ExtResource("9_k48hm")]
+}
+
+[sub_resource type="Animation" id="Animation_rrwhv"]
+resource_name = "run"
+length = 0.45
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("10_pj683"), ExtResource("11_gynsv"), ExtResource("13_5ieoo")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5prby"]
+_data = {
+&"RESET": SubResource("Animation_a7e2f"),
+&"idle": SubResource("Animation_6rr7v"),
+&"run": SubResource("Animation_rrwhv")
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_k48hm"]
+radius = 17.0
+height = 40.0
 
 [node name="Bee" type="Node2D"]
+y_sort_enabled = true
 script = ExtResource("1_a7e2f")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-scale = Vector2(2, 2)
-texture = ExtResource("1_j64bk")
-region_enabled = true
+y_sort_enabled = true
+texture = ExtResource("6_5prby")
+offset = Vector2(0, -8)
 region_rect = Rect2(0, 0, 16, 16)
 
 [node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
@@ -23,9 +90,21 @@ metadata/_custom_type_script = "uid://di7mg0whufpf1"
 
 [node name="IdleState" type="Node" parent="StateMachine"]
 script = ExtResource("3_ndod0")
+agent_data = ExtResource("5_6rr7v")
 
 [node name="SeekingState" type="Node" parent="StateMachine"]
 script = ExtResource("4_yao7u")
 agent_data = ExtResource("5_6rr7v")
 
 [node name="MousePosGetter" type="Node2D" parent="StateMachine/SeekingState"]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_5prby")
+}
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CapsuleShape2D_k48hm")
