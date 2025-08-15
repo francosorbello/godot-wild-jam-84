@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3 uid="uid://f52k58n8kn15"]
+
+[ext_resource type="Script" uid="uid://rc1y2u2ifgo1" path="res://sound/goblins/goblin_noises.gd" id="1_vwt8s"]
+[ext_resource type="AudioStream" uid="uid://xalwg415l5ow" path="res://sound/goblins/breath1.mp3" id="2_fe8ab"]
+[ext_resource type="AudioStream" uid="uid://qykuhe4hsp4i" path="res://sound/goblins/Goblin Cackle.mp3" id="5_yivua"]
+
+[node name="GoblinNoises" type="AudioStreamPlayer"]
+bus = &"SFX"
+script = ExtResource("1_vwt8s")
+autostart = true
+sounds = Array[AudioStreamMP3]([ExtResource("2_fe8ab"), ExtResource("5_yivua")])
+
+[node name="NextSoundTimer" type="Timer" parent="."]
+
+[connection signal="timeout" from="NextSoundTimer" to="." method="_on_next_sound_timer_timeout"]

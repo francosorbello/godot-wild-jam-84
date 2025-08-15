@@ -15,6 +15,10 @@ run/main_scene="uid://ddj106f5l4lyv"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[audio]
+
+general/default_playback_type.web=0
+
 [autoload]
 
 GlobalEventSystem="*res://addons/ftr_tools/global_event_system/global_event_system.gd"
