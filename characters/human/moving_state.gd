@@ -18,6 +18,7 @@ func pyhsics_update(delta: float):
 	if state_owner.stats and target:
 		var direction = target.global_position - state_owner.global_position 
 		state_owner.global_position += direction.normalized() * state_owner.stats.base_speed * delta
+		state_owner.flip_to_target(target.global_position)
 
 func find_target():
 	target = Global.agent_manager.get_random_agent()

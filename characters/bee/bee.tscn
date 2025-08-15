@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://c5tbssq544rpp"]
+[gd_scene load_steps=29 format=3 uid="uid://c5tbssq544rpp"]
 
 [ext_resource type="Script" uid="uid://y6y8v2biubl2" path="res://characters/bee/bee.gd" id="1_a7e2f"]
 [ext_resource type="Script" uid="uid://di7mg0whufpf1" path="res://addons/ftr_tools/sm/state_machine.gd" id="2_0bm58"]
@@ -7,11 +7,20 @@
 [ext_resource type="Resource" uid="uid://ctw5kywqvkqdt" path="res://characters/bee/seek_data.tres" id="5_6rr7v"]
 [ext_resource type="Texture2D" uid="uid://brchelwuyvhta" path="res://sprites/characters/dungeonSprites_ v1.4/goblin_/idle_/lIdle_0.png" id="6_5prby"]
 [ext_resource type="Texture2D" uid="uid://b4jbkcmqcmnth" path="res://sprites/characters/dungeonSprites_ v1.4/goblin_/idle_/lIdle_1.png" id="7_gnolr"]
+[ext_resource type="Script" uid="uid://cbhxwnrf8g5ye" path="res://characters/bee/states/dead_state.gd" id="7_gynsv"]
 [ext_resource type="Texture2D" uid="uid://bbf6mmwyyrwqw" path="res://sprites/characters/dungeonSprites_ v1.4/goblin_/idle_/lIdle_2.png" id="8_5ieoo"]
+[ext_resource type="AudioStream" uid="uid://c2uk3wfs7ac80" path="res://sound/goblins/Goblin Death.mp3" id="8_y4qgf"]
 [ext_resource type="Texture2D" uid="uid://uocppgm0u2sr" path="res://sprites/characters/dungeonSprites_ v1.4/goblin_/idle_/lIdle_3.png" id="9_k48hm"]
 [ext_resource type="Texture2D" uid="uid://dhl0grm1o8dsw" path="res://sprites/characters/dungeonSprites_ v1.4/goblin_/walkRun_/lWalkRun_0.png" id="10_pj683"]
 [ext_resource type="Texture2D" uid="uid://cldphwk50x0ib" path="res://sprites/characters/dungeonSprites_ v1.4/goblin_/walkRun_/lWalkRun_1.png" id="11_gynsv"]
 [ext_resource type="Texture2D" uid="uid://cw7c73srrx0p8" path="res://sprites/characters/dungeonSprites_ v1.4/goblin_/walkRun_/lWalkRun_3.png" id="13_5ieoo"]
+[ext_resource type="PackedScene" uid="uid://c73mqcr27bo0j" path="res://ui/life_bar.tscn" id="13_k48hm"]
+[ext_resource type="Script" uid="uid://dr8bvnfebp76" path="res://addons/health_hitbox_hurtbox/health/health.gd" id="14_k48hm"]
+[ext_resource type="PackedScene" uid="uid://jwnimwja2w2e" path="res://characters/damage_component.tscn" id="15_pj683"]
+[ext_resource type="Texture2D" uid="uid://qo5yan8fl0kk" path="res://sprites/characters/dungeonSprites_ v1.4/goblin_/death_/lDeath_0.png" id="15_urhn0"]
+[ext_resource type="Texture2D" uid="uid://c5d1ji3q0r3c1" path="res://sprites/characters/dungeonSprites_ v1.4/goblin_/death_/lDeath_1.png" id="16_nrer4"]
+[ext_resource type="Texture2D" uid="uid://dw5y4qypjaay8" path="res://sprites/characters/dungeonSprites_ v1.4/goblin_/death_/lDeath_2.png" id="17_n51va"]
+[ext_resource type="Texture2D" uid="uid://b74f4ptbq1nf7" path="res://sprites/characters/dungeonSprites_ v1.4/goblin_/death_/lDeath_3.png" id="18_4l06c"]
 
 [sub_resource type="Animation" id="Animation_a7e2f"]
 length = 0.001
@@ -62,16 +71,33 @@ tracks/0/keys = {
 "values": [ExtResource("10_pj683"), ExtResource("11_gynsv"), ExtResource("13_5ieoo")]
 }
 
+[sub_resource type="Animation" id="Animation_nd8wt"]
+resource_name = "die"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("15_urhn0"), ExtResource("16_nrer4"), ExtResource("17_n51va"), ExtResource("18_4l06c")]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_5prby"]
 _data = {
 &"RESET": SubResource("Animation_a7e2f"),
+&"die": SubResource("Animation_nd8wt"),
 &"idle": SubResource("Animation_6rr7v"),
 &"run": SubResource("Animation_rrwhv")
 }
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_k48hm"]
-radius = 17.0
-height = 40.0
+[sub_resource type="CircleShape2D" id="CircleShape2D_gynsv"]
+radius = 15.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pj683"]
 
 [node name="Bee" type="Node2D"]
 y_sort_enabled = true
@@ -98,6 +124,13 @@ agent_data = ExtResource("5_6rr7v")
 
 [node name="MousePosGetter" type="Node2D" parent="StateMachine/SeekingState"]
 
+[node name="DeadState" type="Node" parent="StateMachine"]
+script = ExtResource("7_gynsv")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="StateMachine/DeadState"]
+stream = ExtResource("8_y4qgf")
+bus = &"SFX"
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
 &"": SubResource("AnimationLibrary_5prby")
@@ -105,6 +138,33 @@ libraries = {
 
 [node name="Area2D" type="Area2D" parent="."]
 collision_layer = 8
+collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-shape = SubResource("CapsuleShape2D_k48hm")
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_gynsv")
+
+[node name="LifeBar" parent="." node_paths=PackedStringArray("health") instance=ExtResource("13_k48hm")]
+offset_left = -12.0
+offset_top = 5.0
+offset_right = 13.0
+offset_bottom = 8.0
+bar_color = Color(0.178855, 0.693388, 0.00669845, 1)
+health = NodePath("../Health")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("14_k48hm")
+current = 10
+max = 10
+metadata/_custom_type_script = "uid://dr8bvnfebp76"
+
+[node name="DamageComponent" parent="." node_paths=PackedStringArray("health") instance=ExtResource("15_pj683")]
+collision_layer = 0
+collision_mask = 4
+health = NodePath("../Health")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageComponent"]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_pj683")
+
+[connection signal="died" from="Health" to="." method="_on_health_died"]

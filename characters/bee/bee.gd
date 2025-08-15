@@ -23,3 +23,11 @@ func play_idle():
 
 func get_damage() -> int:
     return 1
+
+func _on_health_died(_entity:Node) -> void:
+    $AnimationPlayer.play("die")
+    $AnimationPlayer.animation_finished.connect(_on_die_anim_finished)
+    $StateMachine.transition_to("DeadState")
+    
+func _on_die_anim_finished(_anim_name : String):
+    queue_free()

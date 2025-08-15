@@ -1,6 +1,7 @@
 extends Area2D
 
 @export var health : Health
+@export var debug : bool = false
 
 func _ready():
 	health.died.connect(_on_entity_dead)
@@ -27,8 +28,8 @@ func _on_damage_timer_timeout() -> void:
 		if area.get_parent().has_method("get_damage"):
 			number_of_agents += 1
 			damage += area.get_parent().get_damage()
-	
-	# print("Doing %d damage from %d goblins"%[damage,number_of_agents])
+	if debug:
+		print("Doing %d damage from %d goblins"%[damage,number_of_agents])
 	if number_of_agents > 0:
 		health.damage(damage)
 	else:

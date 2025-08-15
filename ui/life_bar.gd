@@ -1,4 +1,8 @@
+@tool
 extends Control
+
+@export var bar_color : Color = Color.RED
+
 
 @export var health: Health = null:
     set(new_health):
@@ -7,11 +11,17 @@ extends Control
             update_configuration_warnings()
 
 func _ready():
-    $ProgressBar.value = 100
+    if Engine.is_editor_hint():
+        return
+    if $ProgressBar:
+        var current_theme = $ProgressBar.get_theme_stylebox("fill").duplicate()
+        current_theme.bg_color = bar_color
+        $ProgressBar.add_theme_stylebox_override("fill",current_theme)
+        $ProgressBar.value = 100
     if health:
         health.damaged.connect(on_damaged)
     else:
-        push_error("Life bar is not connected to a health node",self.name)
+        push_error("Life bar is not connected to a health node")
 
 func _get_configuration_warnings() -> PackedStringArray:
     var warnings := PackedStringArray()

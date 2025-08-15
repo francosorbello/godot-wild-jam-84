@@ -21,7 +21,6 @@ general/default_playback_type.web=0
 
 [autoload]
 
-GlobalEventSystem="*res://addons/ftr_tools/global_event_system/global_event_system.gd"
 Global="*res://globals/global.tscn"
 
 [display]
@@ -44,7 +43,8 @@ click={
 
 [layer_names]
 
-2d_physics/layer_4="HurtBox2D"
+2d_physics/layer_3="Enemy"
+2d_physics/layer_4="Agent"
 
 [rendering]
 

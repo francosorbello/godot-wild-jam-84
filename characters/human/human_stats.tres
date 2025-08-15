@@ -1,10 +1,10 @@
-[gd_resource type="Resource" script_class="EnemyStatResource" load_steps=2 format=3 uid="uid://cqjreatp5hp0w"]
+[gd_resource type="Resource" script_class="EnemyStatResource" load_steps=2 format=3 uid="uid://dsljerm7tdg1s"]
 
 [ext_resource type="Script" uid="uid://lncenmh2kmfs" path="res://characters/enemy_stat.gd" id="1_7ngtf"]
 
 [resource]
 script = ExtResource("1_7ngtf")
-base_damage = 10
+base_damage = 1
 base_health = 100
 base_speed = 10.0
 metadata/_custom_type_script = "uid://lncenmh2kmfs"

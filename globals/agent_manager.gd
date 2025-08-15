@@ -6,7 +6,7 @@ var agents : Array[Agent] = []
 func _ready():
     pass
 
-func suscribe(agent : Agent):
+func add_agent(agent : Agent):
     agents.append(agent)
 
 func unsuscribe(agent : Agent):
