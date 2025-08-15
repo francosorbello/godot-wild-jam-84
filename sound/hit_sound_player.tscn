@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://ev2thq1xamqw"]
+
+[ext_resource type="AudioStream" uid="uid://b1e7kqsyqqmdc" path="res://sound/hit.mp3" id="1_opfwj"]
+[ext_resource type="Script" uid="uid://127iv4rx4tue" path="res://sound/hit_sound_player.gd" id="2_aca7n"]
+
+[node name="HitSoundPlayer" type="AudioStreamPlayer"]
+stream = ExtResource("1_opfwj")
+bus = &"SFX"
+script = ExtResource("2_aca7n")

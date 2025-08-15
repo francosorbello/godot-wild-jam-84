@@ -1,11 +1,19 @@
-[gd_scene load_steps=7 format=3 uid="uid://ddj106f5l4lyv"]
+[gd_scene load_steps=10 format=3 uid="uid://ddj106f5l4lyv"]
 
 [ext_resource type="PackedScene" uid="uid://dfntkwnfqrie6" path="res://characters/bee/bee_spawner.tscn" id="1_5pn16"]
+[ext_resource type="PackedScene" uid="uid://c0wsaseh164p8" path="res://characters/human/enemy_spawner.tscn" id="1_11oqc"]
 [ext_resource type="PackedScene" uid="uid://di88l2wdlic16" path="res://mouse_visuals/mouse_visuals.tscn" id="2_5pn16"]
+[ext_resource type="PackedScene" uid="uid://ccom57dmu2b0x" path="res://characters/human/human.tscn" id="2_11oqc"]
 [ext_resource type="PackedScene" uid="uid://dpt8mupu22sv7" path="res://game_scenes/game/mouse_follower.tscn" id="4_alcup"]
-[ext_resource type="PackedScene" uid="uid://cn7c32jfw7x6i" path="res://cages/cage.tscn" id="4_sdtlm"]
+[ext_resource type="Script" uid="uid://c8v58d47x4yfs" path="res://game_scenes/game/spawn_path.gd" id="5_0xrv7"]
 [ext_resource type="PackedScene" uid="uid://bbapfxx4cv61w" path="res://maps/forest_1.tscn" id="5_alcup"]
 [ext_resource type="AudioStream" uid="uid://cv7asmsn8kvo" path="res://sound/01. Battle Theme I (loop).mp3" id="6_0xrv7"]
+
+[sub_resource type="Curve2D" id="Curve2D_alcup"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -272, 175, 0, 0, 0, 0, -272, -159, 0, 0, 0, 0, 258, -164, 0, 0, 0, 0, 253, 173, 0, 0, 0, 0, -271, 176)
+}
+point_count = 5
 
 [node name="Game" type="Node"]
 
@@ -13,30 +21,37 @@
 y_sort_enabled = true
 
 [node name="Forest1" parent="YSORTED" instance=ExtResource("5_alcup")]
+position = Vector2(-501, -497)
+
+[node name="EnemySpawner" parent="YSORTED" node_paths=PackedStringArray("spawn_path") instance=ExtResource("1_11oqc")]
+spawn_path = NodePath("../../MouseFollower/PlayerCamera/SpawnPath")
 
 [node name="BeeSpawner" parent="YSORTED" instance=ExtResource("1_5pn16")]
-position = Vector2(260, 656)
-number_to_spawn = 30
+number_to_spawn = 5
 
-[node name="Cage" parent="YSORTED" instance=ExtResource("4_sdtlm")]
-y_sort_enabled = true
-position = Vector2(356, 719)
+[node name="Human" parent="YSORTED" instance=ExtResource("2_11oqc")]
+process_mode = 4
+visible = false
+position = Vector2(-148, 80)
 
 [node name="MouseVisuals" parent="." instance=ExtResource("2_5pn16")]
 
 [node name="MouseFollower" parent="." instance=ExtResource("4_alcup")]
-position = Vector2(214, 649)
 
-[node name="Camera2D" type="Camera2D" parent="MouseFollower"]
+[node name="PlayerCamera" type="Camera2D" parent="MouseFollower"]
 position_smoothing_enabled = true
-position_smoothing_speed = 1.0
 
-[node name="AudioListener2D" type="AudioListener2D" parent="MouseFollower/Camera2D"]
+[node name="SpawnPath" type="Path2D" parent="MouseFollower/PlayerCamera"]
+curve = SubResource("Curve2D_alcup")
+script = ExtResource("5_0xrv7")
+
+[node name="SpawnPathFollow" type="PathFollow2D" parent="MouseFollower/PlayerCamera/SpawnPath"]
+position = Vector2(-272, 175)
+rotation = -1.5708
 
 [node name="AudioStuff" type="Node" parent="."]
 
 [node name="Music" type="AudioStreamPlayer" parent="AudioStuff"]
 stream = ExtResource("6_0xrv7")
-volume_db = -5.0
 autoplay = true
 bus = &"Music"

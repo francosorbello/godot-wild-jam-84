@@ -14,3 +14,8 @@ func unsuscribe(agent : Agent):
 
 func clear():
     agents.clear()
+
+func get_random_agent() -> Agent:
+    if len(agents) > 0:
+        return agents[0]
+    return null

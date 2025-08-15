@@ -20,3 +20,6 @@ func play_run():
 
 func play_idle():
     $AnimationPlayer.play("idle")
+
+func get_damage() -> int:
+    return 1

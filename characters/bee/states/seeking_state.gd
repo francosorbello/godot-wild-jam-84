@@ -3,12 +3,10 @@ extends AgentState
 @export var idle_treshold : float = 1
 var target_position : Vector2
 
-var just_entered : bool = false
 
 func enter():
 	set_target_pos()
 	state_owner.play_run()
-	just_entered = true
 
 func set_target_pos():
 	target_position = $MousePosGetter.get_global_mouse_position()
@@ -26,10 +24,9 @@ func pyhsics_update(delta: float):
 	apply_force(seek_force * 1)
 	
 	super(delta)
-	if not just_entered and velocity.length_squared() < idle_treshold:
-		velocity = Vector2.ZERO
-		state_machine.transition_to("IdleState")
-	just_entered = false
+	# if not just_entered and velocity.length_squared() < idle_treshold:
+	# 	velocity = Vector2.ZERO
+	# 	state_machine.transition_to("IdleState")
 	
 
 func seek_target(target_pos : Vector2) -> Vector2:
