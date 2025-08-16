@@ -1,11 +1,6 @@
 extends Node
 class_name EXPManager
 
-@export_group("Exp variables(deprecated)")
-@export var exponent : float = 1.8
-@export var lineal_multiplier : int = 4
-@export var base_exp : int = 8
-
 @export_group("Linear exp")
 @export var initial_exp_required : int = 5
 @export var less_than_20_exp_required : int = 10
@@ -35,12 +30,6 @@ func add_exp(amount : int):
 func _do_level_up():
     current_level += 1
     level_up.emit(current_level)
-
-func get_required_experiencie(for_level : int) -> int:
-    return pow(for_level, exponent) as int + for_level * lineal_multiplier + base_exp
-
-func get_current_required_experience() -> int:
-    return get_required_experiencie(current_level+1)
 
 func get_linear_required_experience(for_level : int) -> int:
     if for_level <= 2:
