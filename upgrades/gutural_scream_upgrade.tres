@@ -1,0 +1,11 @@
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://fiwfcarrb77o"]
+
+[ext_resource type="Script" uid="uid://buvlu75xof07o" path="res://upgrades/gutural_scream_upgrade.gd" id="1_qacqo"]
+[ext_resource type="Texture2D" uid="uid://bmxybgym7paug" path="res://upgrades/icons/Icon.6_68.png" id="2_qhfpl"]
+
+[resource]
+script = ExtResource("1_qacqo")
+upgrade_name = "Gutural Scream"
+upgrade_description = "Chance for a goblin to scream in rage, rallying the goblins around them."
+upgrade_icon = ExtResource("2_qhfpl")
+metadata/_custom_type_script = "uid://bt3wsyo51vyhd"

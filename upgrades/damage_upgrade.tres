@@ -1,0 +1,11 @@
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://crl3aqd3qenfw"]
+
+[ext_resource type="Script" uid="uid://cexvb7uoonrfd" path="res://upgrades/damage_upgrade.gd" id="1_1qra3"]
+[ext_resource type="Texture2D" uid="uid://dti5a7i4obdap" path="res://upgrades/icons/Icon.1_55.png" id="2_kbqsb"]
+
+[resource]
+script = ExtResource("1_1qra3")
+upgrade_name = "More damage"
+upgrade_description = "Goblins do more damage."
+upgrade_icon = ExtResource("2_kbqsb")
+metadata/_custom_type_script = "uid://bt3wsyo51vyhd"

@@ -1,0 +1,60 @@
+[gd_scene load_steps=3 format=3 uid="uid://c2c1vgfflte55"]
+
+[ext_resource type="Script" uid="uid://dxtu33h2mph1i" path="res://ui/upgrade_card.gd" id="1_b3i2p"]
+[ext_resource type="Texture2D" uid="uid://dti5a7i4obdap" path="res://upgrades/icons/Icon.1_55.png" id="1_pxkei"]
+
+[node name="UpgradeCard" type="Button"]
+custom_minimum_size = Vector2(100, 150)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -326.0
+offset_bottom = -90.0
+grow_horizontal = 2
+grow_vertical = 2
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+script = ExtResource("1_b3i2p")
+
+[node name="Container" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Container"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("1_pxkei")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="RichTextLabel" parent="Container"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "UPGRADE TITLE"
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Description" type="RichTextLabel" parent="Container"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 9
+bbcode_enabled = true
+text = "Longer upgrade description maybe hello"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

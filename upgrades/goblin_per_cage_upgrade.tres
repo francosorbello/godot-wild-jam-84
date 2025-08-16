@@ -1,0 +1,11 @@
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://bn2yjhogficyk"]
+
+[ext_resource type="Script" uid="uid://s6ckvh4uepnm" path="res://upgrades/goblin_per_cage_upgrade.gd" id="1_jpr53"]
+[ext_resource type="Texture2D" uid="uid://d1g5e6yyup787" path="res://upgrades/icons/Icon.6_01.png" id="2_ssbpx"]
+
+[resource]
+script = ExtResource("1_jpr53")
+upgrade_name = "Goblin per cage"
+upgrade_description = "You get more goblins per cage"
+upgrade_icon = ExtResource("2_ssbpx")
+metadata/_custom_type_script = "uid://bt3wsyo51vyhd"
