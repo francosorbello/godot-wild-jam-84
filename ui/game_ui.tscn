@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://gle3yewkoc57"]
+
+[ext_resource type="PackedScene" uid="uid://44f71kvp3bod" path="res://ui/exp_bar.tscn" id="1_dcmab"]
+
+[node name="GameUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EXPBar" parent="." instance=ExtResource("1_dcmab")]
+layout_mode = 1
+offset_bottom = 4.0

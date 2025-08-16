@@ -17,6 +17,7 @@ func _ready() -> void:
         health.died.connect(_on_died)
     
 func _on_died(_entity : Node):
+    Global.exp_manager.add_exp(stats.base_exp)
     var state_machine : StateMachine = get_node("StateMachine")
     if state_machine:
         state_machine.transition_to("DeadState")

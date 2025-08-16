@@ -45,3 +45,6 @@ func get_linear_required_experience(for_level : int) -> int:
 
 func get_current_linear_required_exp() -> int:
     return get_linear_required_experience(current_level+1)
+
+func get_progress_percent() -> int:
+    return current_exp * 100 / get_current_linear_required_exp()

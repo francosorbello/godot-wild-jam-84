@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3 uid="uid://44f71kvp3bod"]
+
+[ext_resource type="Script" uid="uid://dvtq1v454ew6h" path="res://ui/exp_bar.gd" id="1_2b4vw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2b4vw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yxirs"]
+bg_color = Color(0.981, 0.299484, 0.280299, 1)
+
+[node name="EXPBar" type="ProgressBar"]
+custom_minimum_size = Vector2(426, 10)
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 10.0
+grow_horizontal = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_2b4vw")
+theme_override_styles/fill = SubResource("StyleBoxFlat_yxirs")
+show_percentage = false
+script = ExtResource("1_2b4vw")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -27.0
+offset_bottom = 12.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 8
+text = "Level 1"
+vertical_alignment = 1
