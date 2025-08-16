@@ -1,6 +1,6 @@
 extends Agent
 
-@onready var original_scale = $Sprite2D.scale 
+@onready var original_scale = $Sprite2D.scale
 
 func flip_to_target(target_pos : Vector2):
     # $Sprite2D.flip_h = target_pos.x > global_position.x
