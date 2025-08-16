@@ -1,10 +1,13 @@
-[gd_scene load_steps=3 format=3 uid="uid://dm0xnanmirydb"]
+[gd_scene load_steps=4 format=3 uid="uid://dm0xnanmirydb"]
 
 [ext_resource type="Script" uid="uid://cq2rxij4ylakr" path="res://globals/global.gd" id="1_mqaw6"]
 [ext_resource type="Script" uid="uid://jidd35a2h105" path="res://globals/agent_manager.gd" id="2_lyb5f"]
+[ext_resource type="PackedScene" uid="uid://dhqm8ux6detmv" path="res://globals/exp_manager.tscn" id="2_n6jmf"]
 
 [node name="Global" type="Node"]
 script = ExtResource("1_mqaw6")
+
+[node name="EXPManager" parent="." instance=ExtResource("2_n6jmf")]
 
 [node name="AgentManager" type="Node" parent="."]
 script = ExtResource("2_lyb5f")

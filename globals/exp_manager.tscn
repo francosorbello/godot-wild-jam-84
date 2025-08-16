@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dhqm8ux6detmv"]
+
+[ext_resource type="Script" uid="uid://d3dvvuxlmanr6" path="res://globals/exp_manager.gd" id="1_tya20"]
+
+[node name="EXPManager" type="Node"]
+script = ExtResource("1_tya20")
