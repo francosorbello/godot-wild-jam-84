@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://c5tbssq544rpp"]
+[gd_scene load_steps=30 format=3 uid="uid://c5tbssq544rpp"]
 
 [ext_resource type="Script" uid="uid://y6y8v2biubl2" path="res://characters/bee/bee.gd" id="1_a7e2f"]
 [ext_resource type="Script" uid="uid://di7mg0whufpf1" path="res://addons/ftr_tools/sm/state_machine.gd" id="2_0bm58"]
@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://c5d1ji3q0r3c1" path="res://sprites/characters/dungeonSprites_ v1.4/goblin_/death_/lDeath_1.png" id="16_nrer4"]
 [ext_resource type="Texture2D" uid="uid://dw5y4qypjaay8" path="res://sprites/characters/dungeonSprites_ v1.4/goblin_/death_/lDeath_2.png" id="17_n51va"]
 [ext_resource type="Texture2D" uid="uid://b74f4ptbq1nf7" path="res://sprites/characters/dungeonSprites_ v1.4/goblin_/death_/lDeath_3.png" id="18_4l06c"]
+[ext_resource type="PackedScene" uid="uid://bwbdcoysm3bg3" path="res://ui/damage_number_spawner.tscn" id="22_nrer4"]
 
 [sub_resource type="Animation" id="Animation_a7e2f"]
 length = 0.001
@@ -166,5 +167,9 @@ health = NodePath("../Health")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DamageComponent"]
 position = Vector2(0, -4)
 shape = SubResource("CircleShape2D_pj683")
+
+[node name="DamageNumberSpawner" parent="." node_paths=PackedStringArray("health") instance=ExtResource("22_nrer4")]
+position = Vector2(0, -13)
+health = NodePath("../Health")
 
 [connection signal="died" from="Health" to="." method="_on_health_died"]

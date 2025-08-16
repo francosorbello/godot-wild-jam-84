@@ -7,5 +7,9 @@ class_name UpgradeResource
 
 var guid = UUIDGenerator.generate_uuid()
 
-func do_effect(_params : Dictionary):
+func do_effect(_anchor : Node):
     pass
+
+func _get_goblin_spawner(anchor : Node):
+    var goblin_spawner = anchor.get_tree().get_first_node_in_group("beespawner")
+    return goblin_spawner

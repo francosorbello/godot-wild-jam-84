@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://c5tbssq544rpp" path="res://characters/bee/bee.tscn" id="2_saif1"]
 [ext_resource type="AudioStream" uid="uid://qykuhe4hsp4i" path="res://sound/goblins/Goblin Cackle.mp3" id="3_3mvv4"]
 
-[node name="BeeSpawner" type="Node2D"]
+[node name="BeeSpawner" type="Node2D" groups=["beespawner"]]
 y_sort_enabled = true
 script = ExtResource("1_4jcp2")
 bee_scene = ExtResource("2_saif1")

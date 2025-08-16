@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://cb52j27pi5q4n"]
+
+[ext_resource type="Script" uid="uid://cmrlyk7dmawvf" path="res://ui/damage_number.gd" id="1_k1ckd"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_b3n0e"]
+font_size = 8
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[node name="DamageNumber" type="Label"]
+offset_right = 5.0
+offset_bottom = 12.0
+text = "1"
+label_settings = SubResource("LabelSettings_b3n0e")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("1_k1ckd")

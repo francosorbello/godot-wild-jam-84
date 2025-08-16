@@ -1,16 +1,15 @@
-[gd_scene load_steps=8 format=3 uid="uid://dt0f3o1r4s0q1"]
+[gd_scene load_steps=6 format=3 uid="uid://dt0f3o1r4s0q1"]
 
 [ext_resource type="PackedScene" uid="uid://c2c1vgfflte55" path="res://ui/upgrade_card.tscn" id="1_abe00"]
 [ext_resource type="Script" uid="uid://n4ljrererhte" path="res://ui/upgrade_ui.gd" id="1_ly1xi"]
 [ext_resource type="Script" uid="uid://bt3wsyo51vyhd" path="res://upgrades/upgrade_res.gd" id="2_fmmo1"]
-[ext_resource type="Resource" uid="uid://bn2yjhogficyk" path="res://upgrades/goblin_per_cage_upgrade.tres" id="3_g238w"]
 [ext_resource type="Resource" uid="uid://crl3aqd3qenfw" path="res://upgrades/damage_upgrade.tres" id="4_xhj3o"]
-[ext_resource type="Resource" uid="uid://fiwfcarrb77o" path="res://upgrades/gutural_scream_upgrade.tres" id="5_anel6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ni0av"]
 bg_color = Color(0, 0, 0, 0.109804)
 
 [node name="UpgradeUI" type="Control"]
+process_mode = 2
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,7 +18,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ly1xi")
 debug = true
-test_upgrades = Array[ExtResource("2_fmmo1")]([ExtResource("3_g238w"), ExtResource("4_xhj3o"), ExtResource("5_anel6")])
+test_upgrades = Array[ExtResource("2_fmmo1")]([ExtResource("4_xhj3o"), ExtResource("4_xhj3o"), ExtResource("4_xhj3o")])
 
 [node name="Panel" type="Panel" parent="."]
 layout_mode = 1

@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://ddj106f5l4lyv"]
+[gd_scene load_steps=13 format=3 uid="uid://ddj106f5l4lyv"]
 
 [ext_resource type="PackedScene" uid="uid://dfntkwnfqrie6" path="res://characters/bee/bee_spawner.tscn" id="1_5pn16"]
 [ext_resource type="PackedScene" uid="uid://c0wsaseh164p8" path="res://characters/human/enemy_spawner.tscn" id="1_11oqc"]
@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bbapfxx4cv61w" path="res://maps/forest_1.tscn" id="5_alcup"]
 [ext_resource type="PackedScene" uid="uid://cn7c32jfw7x6i" path="res://cages/cage.tscn" id="5_behp1"]
 [ext_resource type="AudioStream" uid="uid://cv7asmsn8kvo" path="res://sound/01. Battle Theme I (loop).mp3" id="6_0xrv7"]
+[ext_resource type="PackedScene" uid="uid://dt0f3o1r4s0q1" path="res://ui/upgrade_ui.tscn" id="9_mp7k0"]
 [ext_resource type="PackedScene" uid="uid://gle3yewkoc57" path="res://ui/game_ui.tscn" id="10_464cv"]
 
 [sub_resource type="Curve2D" id="Curve2D_alcup"]
@@ -48,7 +49,10 @@ goblin_spawner = NodePath("../BeeSpawner")
 [node name="UI" type="CanvasLayer" parent="MouseFollower"]
 
 [node name="GameUI" parent="MouseFollower/UI" instance=ExtResource("10_464cv")]
+mouse_filter = 2
 metadata/_edit_use_anchors_ = true
+
+[node name="UpgradeUI" parent="MouseFollower/UI" instance=ExtResource("9_mp7k0")]
 
 [node name="PlayerCamera" type="Camera2D" parent="MouseFollower"]
 position_smoothing_enabled = true

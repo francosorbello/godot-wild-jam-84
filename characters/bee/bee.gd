@@ -2,6 +2,8 @@ extends Agent
 
 @onready var original_scale = $Sprite2D.scale
 
+var damage : int = 1
+
 func flip_to_target(target_pos : Vector2):
     # $Sprite2D.flip_h = target_pos.x > global_position.x
     var look_left : bool = target_pos.x > global_position.x
@@ -21,8 +23,11 @@ func play_run():
 func play_idle():
     $AnimationPlayer.play("idle")
 
+func increment_damage(by_amount : int):
+    damage += by_amount
+
 func get_damage() -> int:
-    return 1
+    return damage
 
 func _on_health_died(_entity:Node) -> void:
     $AnimationPlayer.play("die")
