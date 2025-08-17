@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EffectUpgradeResource" load_steps=4 format=3 uid="uid://c6w6h4wek7oot"]
+
+[ext_resource type="PackedScene" uid="uid://p2v0jv7eojbq" path="res://upgrades/effects/havelin_effect.tscn" id="1_ntny1"]
+[ext_resource type="Script" uid="uid://da12ed52ppl38" path="res://upgrades/effect_upgrade_res.gd" id="1_ppije"]
+[ext_resource type="Texture2D" uid="uid://b8l5ofhr77iho" path="res://upgrades/icons/Icon.1_58.png" id="3_rdroo"]
+
+[resource]
+script = ExtResource("1_ppije")
+effect_to_attach = ExtResource("1_ntny1")
+upgrade_name = "Range Goblin"
+upgrade_description = "A selected goblin will throw a havelin to the closest target available."
+upgrade_icon = ExtResource("3_rdroo")
+metadata/_custom_type_script = "uid://da12ed52ppl38"

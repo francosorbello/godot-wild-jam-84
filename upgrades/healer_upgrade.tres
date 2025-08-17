@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EffectUpgradeResource" load_steps=4 format=3 uid="uid://b6kjm3q7i0vto"]
+
+[ext_resource type="Script" uid="uid://da12ed52ppl38" path="res://upgrades/effect_upgrade_res.gd" id="1_ao1ts"]
+[ext_resource type="PackedScene" uid="uid://d00xd1og5ky0y" path="res://upgrades/effects/life_chaman_effect.tscn" id="1_u33l7"]
+[ext_resource type="Texture2D" uid="uid://dw87drs1k07ox" path="res://upgrades/icons/Icon.6_86.png" id="2_604v6"]
+
+[resource]
+script = ExtResource("1_ao1ts")
+effect_to_attach = ExtResource("1_u33l7")
+upgrade_name = "Healer goblin"
+upgrade_description = "A goblin will heal the allies in their vecinity"
+upgrade_icon = ExtResource("2_604v6")
+metadata/_custom_type_script = "uid://da12ed52ppl38"

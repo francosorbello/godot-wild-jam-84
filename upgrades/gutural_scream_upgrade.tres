@@ -8,6 +8,6 @@
 script = ExtResource("1_qacqo")
 effect_to_attach = ExtResource("1_xujrm")
 upgrade_name = "Gutural Scream"
-upgrade_description = "Chance for a goblin to scream in rage, rallying the goblins around them."
+upgrade_description = "A goblin screams in rage, rallying the goblins around them."
 upgrade_icon = ExtResource("2_qhfpl")
 metadata/_custom_type_script = "uid://bt3wsyo51vyhd"
