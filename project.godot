@@ -21,6 +21,7 @@ general/default_playback_type.web=0
 
 [autoload]
 
+Console="*res://addons/console/console.gd"
 Global="*res://globals/global.tscn"
 
 [display]
@@ -31,7 +32,7 @@ window/stretch/mode="canvas_items"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/ftr_tools/plugin.cfg", "res://addons/health_hitbox_hurtbox/plugin.cfg")
+enabled=PackedStringArray("res://addons/console/plugin.cfg", "res://addons/ftr_tools/plugin.cfg", "res://addons/health_hitbox_hurtbox/plugin.cfg")
 
 [input]
 

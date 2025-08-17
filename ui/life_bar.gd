@@ -20,6 +20,7 @@ func _ready():
         $ProgressBar.value = 100
     if health:
         health.damaged.connect(on_damaged)
+        health.healed.connect(on_healed)
     else:
         push_error("Life bar is not connected to a health node")
 
@@ -32,7 +33,13 @@ func _get_configuration_warnings() -> PackedStringArray:
     return warnings
 
 func on_damaged(_entity, _type, _amount, _incrementer, _multiplier, _applied):
+    update_bar(_amount,-1)
+
+func on_healed(_entity, _type, _amount, _incrementer, _multiplier, _applied):
+    update_bar(_amount,1)
+
+func update_bar(_amount, mod):
     var new_value = _amount*100/health.max
-    $ProgressBar.value -= new_value
+    $ProgressBar.value += new_value * mod
     if $ProgressBar.value == 0:
         $ProgressBar.visible = false

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://c0wsl7nadghck"]
+
+[ext_resource type="Script" uid="uid://2flf40et1vs7" path="res://debug/debug_console_commands.gd" id="1_e0nqi"]
+
+[node name="DebugConsoleCommands" type="Node"]
+script = ExtResource("1_e0nqi")

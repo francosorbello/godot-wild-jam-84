@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://ddj106f5l4lyv"]
+[gd_scene load_steps=14 format=3 uid="uid://ddj106f5l4lyv"]
 
 [ext_resource type="PackedScene" uid="uid://dfntkwnfqrie6" path="res://characters/bee/bee_spawner.tscn" id="1_5pn16"]
 [ext_resource type="PackedScene" uid="uid://c0wsaseh164p8" path="res://characters/human/enemy_spawner.tscn" id="1_11oqc"]
@@ -11,6 +11,7 @@
 [ext_resource type="AudioStream" uid="uid://cv7asmsn8kvo" path="res://sound/01. Battle Theme I (loop).mp3" id="6_0xrv7"]
 [ext_resource type="PackedScene" uid="uid://dt0f3o1r4s0q1" path="res://ui/upgrade_ui.tscn" id="9_mp7k0"]
 [ext_resource type="PackedScene" uid="uid://gle3yewkoc57" path="res://ui/game_ui.tscn" id="10_464cv"]
+[ext_resource type="PackedScene" uid="uid://c0wsl7nadghck" path="res://debug/debug_console_commands.tscn" id="12_grkgq"]
 
 [sub_resource type="Curve2D" id="Curve2D_alcup"]
 _data = {
@@ -72,3 +73,5 @@ process_mode = 3
 stream = ExtResource("6_0xrv7")
 autoplay = true
 bus = &"Music"
+
+[node name="DebugConsoleCommands" parent="." instance=ExtResource("12_grkgq")]
