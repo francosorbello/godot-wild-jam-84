@@ -1,9 +1,10 @@
-[gd_scene load_steps=6 format=3 uid="uid://dt0f3o1r4s0q1"]
+[gd_scene load_steps=7 format=3 uid="uid://dt0f3o1r4s0q1"]
 
 [ext_resource type="PackedScene" uid="uid://c2c1vgfflte55" path="res://ui/upgrade_card.tscn" id="1_abe00"]
 [ext_resource type="Script" uid="uid://n4ljrererhte" path="res://ui/upgrade_ui.gd" id="1_ly1xi"]
 [ext_resource type="Script" uid="uid://bt3wsyo51vyhd" path="res://upgrades/upgrade_res.gd" id="2_fmmo1"]
-[ext_resource type="Resource" uid="uid://crl3aqd3qenfw" path="res://upgrades/damage_upgrade.tres" id="4_xhj3o"]
+[ext_resource type="Resource" uid="uid://fiwfcarrb77o" path="res://upgrades/gutural_scream_upgrade.tres" id="5_anel6"]
+[ext_resource type="AudioStream" uid="uid://dmfvpaehvjocd" path="res://sound/levelup.mp3" id="5_ji803"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ni0av"]
 bg_color = Color(0, 0, 0, 0.109804)
@@ -18,7 +19,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ly1xi")
 debug = true
-test_upgrades = Array[ExtResource("2_fmmo1")]([ExtResource("4_xhj3o"), ExtResource("4_xhj3o"), ExtResource("4_xhj3o")])
+test_upgrades = Array[ExtResource("2_fmmo1")]([ExtResource("5_anel6")])
 
 [node name="Panel" type="Panel" parent="."]
 layout_mode = 1
@@ -48,6 +49,10 @@ layout_mode = 2
 
 [node name="UpgradeCard3" parent="HBoxContainer" instance=ExtResource("1_abe00")]
 layout_mode = 2
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_ji803")
+bus = &"SFX"
 
 [connection signal="upgrade_selected" from="HBoxContainer/UpgradeCard" to="." method="_on_upgrade_selected"]
 [connection signal="upgrade_selected" from="HBoxContainer/UpgradeCard2" to="." method="_on_upgrade_selected"]

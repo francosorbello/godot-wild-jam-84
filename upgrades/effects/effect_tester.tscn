@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://b7wl52ckbspq7"]
+
+[sub_resource type="GDScript" id="GDScript_paag3"]
+script/source = "extends Node
+@export var effect_scene : PackedScene
+@export var bee_spawner : Node
+func _ready():
+	if not effect_scene:
+		return
+	await get_tree().create_timer(0.5).timeout
+	bee_spawner.attach_effect_to_random(effect_scene)
+"
+
+[node name="EffectTester" type="Node"]
+script = SubResource("GDScript_paag3")

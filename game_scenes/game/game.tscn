@@ -68,6 +68,7 @@ rotation = -1.5708
 [node name="AudioStuff" type="Node" parent="."]
 
 [node name="Music" type="AudioStreamPlayer" parent="AudioStuff"]
+process_mode = 3
 stream = ExtResource("6_0xrv7")
 autoplay = true
 bus = &"Music"

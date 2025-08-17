@@ -1,1 +1,1 @@
-extends UpgradeResource
+extends EffectUpgradeResource

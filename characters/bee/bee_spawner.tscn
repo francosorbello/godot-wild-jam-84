@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://dfntkwnfqrie6"]
+[gd_scene load_steps=5 format=3 uid="uid://dfntkwnfqrie6"]
 
 [ext_resource type="Script" uid="uid://bd2lbhwc83s6g" path="res://characters/bee/bee_spawner.gd" id="1_4jcp2"]
 [ext_resource type="PackedScene" uid="uid://c5tbssq544rpp" path="res://characters/bee/bee.tscn" id="2_saif1"]
 [ext_resource type="AudioStream" uid="uid://qykuhe4hsp4i" path="res://sound/goblins/Goblin Cackle.mp3" id="3_3mvv4"]
+[ext_resource type="PackedScene" uid="uid://b7wl52ckbspq7" path="res://upgrades/effects/effect_tester.tscn" id="4_hjwt4"]
 
 [node name="BeeSpawner" type="Node2D" groups=["beespawner"]]
 y_sort_enabled = true
@@ -13,3 +14,6 @@ bee_scene = ExtResource("2_saif1")
 stream = ExtResource("3_3mvv4")
 volume_db = -5.0
 bus = &"SFX"
+
+[node name="EffectTester" parent="." node_paths=PackedStringArray("bee_spawner") instance=ExtResource("4_hjwt4")]
+bee_spawner = NodePath("..")

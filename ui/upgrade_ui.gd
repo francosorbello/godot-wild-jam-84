@@ -11,11 +11,14 @@ func _ready():
             if child is Button:
                 child.set_upgrade(test_upgrades[i])
                 i += 1
+            if i >= len(test_upgrades):
+                break
     visible = false
     Global.exp_manager.level_up.connect(_on_level_up)
 
 func _on_level_up(_level : int):
-    await get_tree().create_timer(1).timeout
+    $AudioStreamPlayer.play()
+    await get_tree().create_timer(0.1).timeout
     visible = true
     get_tree().paused = true
     pass

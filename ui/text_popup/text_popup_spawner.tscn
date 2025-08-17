@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bpkjsvh83ffvv"]
+
+[ext_resource type="Script" uid="uid://cp4dte20fr3uk" path="res://ui/text_popup/text_popup_spawner.gd" id="1_ooug6"]
+
+[node name="TextPopupSpawner" type="Marker2D"]
+script = ExtResource("1_ooug6")

@@ -37,7 +37,6 @@ func _on_timer_timeout() -> void:
 			targets_found += 1
 			overlap_area.health.damage(get_parent().get_damage())
 	
-	print("Found %d targets"%targets_found)
 	if targets_found == 0:
 		started = false
 		$Timer.stop()

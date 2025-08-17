@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3 uid="uid://c5tbssq544rpp"]
+[gd_scene load_steps=36 format=3 uid="uid://c5tbssq544rpp"]
 
 [ext_resource type="Script" uid="uid://y6y8v2biubl2" path="res://characters/bee/bee.gd" id="1_a7e2f"]
 [ext_resource type="Script" uid="uid://di7mg0whufpf1" path="res://addons/ftr_tools/sm/state_machine.gd" id="2_0bm58"]
@@ -24,6 +24,8 @@
 [ext_resource type="Script" uid="uid://dtfoilkdcfvgv" path="res://addons/health_hitbox_hurtbox/2d/hurt_box_2d/basic_hurt_box_2d.gd" id="22_n51va"]
 [ext_resource type="Script" uid="uid://cobp4qehnuq77" path="res://addons/health_hitbox_hurtbox/resources/modifier.gd" id="23_4l06c"]
 [ext_resource type="PackedScene" uid="uid://ev2thq1xamqw" path="res://sound/hit_sound_player.tscn" id="24_4l06c"]
+[ext_resource type="PackedScene" uid="uid://bpkjsvh83ffvv" path="res://ui/text_popup/text_popup_spawner.tscn" id="25_nd8wt"]
+[ext_resource type="AudioStream" uid="uid://c2v6181r75oyp" path="res://sound/effect_added.mp3" id="26_n0iem"]
 
 [sub_resource type="Animation" id="Animation_a7e2f"]
 length = 0.001
@@ -102,14 +104,14 @@ radius = 15.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pj683"]
 
-[sub_resource type="Resource" id="Resource_nd8wt"]
+[sub_resource type="Resource" id="Resource_n0iem"]
 script = ExtResource("23_4l06c")
 incrementer = 0
 multiplier = 1.0
 convert_affect = 0
 convert_type = 0
 
-[sub_resource type="Resource" id="Resource_n0iem"]
+[sub_resource type="Resource" id="Resource_hsox5"]
 script = ExtResource("23_4l06c")
 incrementer = 0
 multiplier = 1.0
@@ -119,6 +121,9 @@ convert_type = 0
 [node name="Bee" type="Node2D"]
 y_sort_enabled = true
 script = ExtResource("1_a7e2f")
+
+[node name="TextPopupSpawner" parent="." instance=ExtResource("25_nd8wt")]
+position = Vector2(0, -14)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 y_sort_enabled = true
@@ -173,6 +178,7 @@ health = NodePath("../Health")
 script = ExtResource("14_k48hm")
 current = 10
 max = 10
+damageable = false
 metadata/_custom_type_script = "uid://dr8bvnfebp76"
 
 [node name="DamageComponent" parent="." node_paths=PackedStringArray("health") instance=ExtResource("15_pj683")]
@@ -191,8 +197,8 @@ collision_mask = 0
 script = ExtResource("22_n51va")
 health = NodePath("../Health")
 modifiers = Dictionary[int, ExtResource("23_4l06c")]({
-1: SubResource("Resource_n0iem"),
-2: SubResource("Resource_nd8wt")
+1: SubResource("Resource_hsox5"),
+2: SubResource("Resource_n0iem")
 })
 metadata/_custom_type_script = "uid://dtfoilkdcfvgv"
 
@@ -204,5 +210,8 @@ shape = SubResource("CircleShape2D_pj683")
 stream = ExtResource("8_y4qgf")
 volume_db = -10.0
 health = NodePath("../Health")
+
+[node name="EffectAddedSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("26_n0iem")
 
 [connection signal="died" from="Health" to="." method="_on_health_died"]

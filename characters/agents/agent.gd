@@ -9,3 +9,12 @@ func _ready():
 func _exit_tree() -> void:
     Global.agent_manager.unsuscribe(self)
     died.emit()
+
+func add_effect(effect_scene : PackedScene):
+    var effect_instance = effect_scene.instantiate()
+    add_child(effect_instance)
+    var sprite_node = get_node_or_null("Sprite2D") as Sprite2D
+    var tween := create_tween()
+    tween.tween_property(sprite_node,"modulate",Color.CYAN,0.2)
+    tween.tween_property(sprite_node,"modulate",Color.WHITE,0.2)
+     

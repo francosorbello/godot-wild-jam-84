@@ -26,6 +26,18 @@ func play_idle():
 func increment_damage(by_amount : int):
     damage += by_amount
 
+func decrement_damage(by_amount : int):
+    damage -= by_amount
+
+func display_popup(text : String, color = Color.WHITE):
+    $TextPopupSpawner.create_text(text,color)
+    pass
+
+func add_effect(effect_scene):
+    super(effect_scene)
+    display_popup("+effect",Color.GREEN)
+    $EffectAddedSound.play()
+
 func get_damage() -> int:
     return damage
 
