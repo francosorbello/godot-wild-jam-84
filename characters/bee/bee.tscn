@@ -178,7 +178,6 @@ health = NodePath("../Health")
 script = ExtResource("14_k48hm")
 current = 10
 max = 10
-damageable = false
 metadata/_custom_type_script = "uid://dr8bvnfebp76"
 
 [node name="DamageComponent" parent="." node_paths=PackedStringArray("health") instance=ExtResource("15_pj683")]
@@ -197,8 +196,8 @@ collision_mask = 0
 script = ExtResource("22_n51va")
 health = NodePath("../Health")
 modifiers = Dictionary[int, ExtResource("23_4l06c")]({
-1: SubResource("Resource_hsox5"),
-2: SubResource("Resource_n0iem")
+1: SubResource("Resource_n0iem"),
+2: SubResource("Resource_hsox5")
 })
 metadata/_custom_type_script = "uid://dtfoilkdcfvgv"
 

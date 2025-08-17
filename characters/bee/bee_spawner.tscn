@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://c5tbssq544rpp" path="res://characters/bee/bee.tscn" id="2_saif1"]
 [ext_resource type="AudioStream" uid="uid://qykuhe4hsp4i" path="res://sound/goblins/Goblin Cackle.mp3" id="3_3mvv4"]
 [ext_resource type="PackedScene" uid="uid://b7wl52ckbspq7" path="res://upgrades/effects/effect_tester.tscn" id="4_hjwt4"]
-[ext_resource type="PackedScene" uid="uid://p2v0jv7eojbq" path="res://upgrades/effects/havelin_effect.tscn" id="5_1a6xo"]
+[ext_resource type="PackedScene" uid="uid://d00xd1og5ky0y" path="res://upgrades/effects/life_chaman_effect.tscn" id="5_1a6xo"]
 
 [node name="BeeSpawner" type="Node2D" groups=["beespawner"]]
 y_sort_enabled = true

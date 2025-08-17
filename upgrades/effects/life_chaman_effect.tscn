@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://d00xd1og5ky0y"]
+
+[ext_resource type="Script" uid="uid://dwoecm7anjd1s" path="res://upgrades/effects/life_chaman_effect.gd" id="1_8eslc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_87sjx"]
+radius = 30.0
+
+[node name="LifeChamanEffect" type="Area2D"]
+collision_layer = 0
+collision_mask = 8
+script = ExtResource("1_8eslc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_87sjx")
+
+[node name="EffectTimer" type="Timer" parent="."]
+wait_time = 5.0
+
+[connection signal="timeout" from="EffectTimer" to="." method="_on_effect_timer_timeout"]
