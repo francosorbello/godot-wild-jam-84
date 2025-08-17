@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://bgp87d11mre7h"]
+
+[ext_resource type="Script" uid="uid://ia86ay718tfr" path="res://characters/delayed_hit_box.gd" id="1_qvae4"]
+[ext_resource type="PackedScene" uid="uid://52vi72up1cnb" path="res://characters/damage_area_draw.tscn" id="2_8xsoj"]
+
+[node name="DelayedHitBox" type="Area2D"]
+script = ExtResource("1_qvae4")
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[node name="DamageAreaDraw" parent="." instance=ExtResource("2_8xsoj")]
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
