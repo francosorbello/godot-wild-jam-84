@@ -11,6 +11,7 @@ func add_agent(agent : Agent):
     agent.get_health().died.connect(_on_agent_death)
 
 func _on_agent_death(agent : Node):
+    print("agent died. unsuscribe")
     unsuscribe(agent)
 
 func unsuscribe(agent : Agent):

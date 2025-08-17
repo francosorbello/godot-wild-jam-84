@@ -1,0 +1,224 @@
+[gd_scene load_steps=34 format=3 uid="uid://b401h6w14fplw"]
+
+[ext_resource type="Script" uid="uid://bx4ir1i4c5yk0" path="res://characters/human/human.gd" id="1_74182"]
+[ext_resource type="Resource" uid="uid://dsljerm7tdg1s" path="res://characters/human/human_stats.tres" id="2_rwhsc"]
+[ext_resource type="PackedScene" uid="uid://ev2thq1xamqw" path="res://sound/hit_sound_player.tscn" id="3_au1un"]
+[ext_resource type="PackedScene" uid="uid://bgp87d11mre7h" path="res://characters/delayed_hit_box.tscn" id="4_1pvse"]
+[ext_resource type="Texture2D" uid="uid://dmc5llmln1xb7" path="res://sprites/characters/dungeonSprites_ v1.4/mHero_/walkRun_/lWalkRun_0.png" id="5_37wqm"]
+[ext_resource type="Texture2D" uid="uid://db88rb02v2e4s" path="res://sprites/characters/robinHood_ v1.0/bow_1.png" id="6_vek4w"]
+[ext_resource type="PackedScene" uid="uid://jwnimwja2w2e" path="res://characters/damage_component.tscn" id="6_yj6ch"]
+[ext_resource type="Texture2D" uid="uid://dqrnl6d3uisha" path="res://sprites/characters/robinHood_ v1.0/robinHood_/death_/lDeath_0.png" id="7_hqsyl"]
+[ext_resource type="Texture2D" uid="uid://bpb6ai4cbtjwa" path="res://sprites/characters/robinHood_ v1.0/robinHood_/death_/lDeath_1.png" id="8_vek4w"]
+[ext_resource type="Texture2D" uid="uid://ctr88lyv87m2l" path="res://sprites/characters/robinHood_ v1.0/robinHood_/death_/lDeath_2.png" id="9_fniik"]
+[ext_resource type="Texture2D" uid="uid://cj7v0fj1vurtv" path="res://sprites/characters/robinHood_ v1.0/robinHood_/death_/lDeath_3.png" id="10_ick7e"]
+[ext_resource type="Texture2D" uid="uid://b5lpokavcri78" path="res://sprites/characters/robinHood_ v1.0/robinHood_/walkRun_/lWalkRun_0.png" id="11_hqsyl"]
+[ext_resource type="Texture2D" uid="uid://dmaips8l45tbt" path="res://sprites/characters/robinHood_ v1.0/robinHood_/walkRun_/lWalkRun_1.png" id="12_vek4w"]
+[ext_resource type="Script" uid="uid://di7mg0whufpf1" path="res://addons/ftr_tools/sm/state_machine.gd" id="13_40o6k"]
+[ext_resource type="Texture2D" uid="uid://ct1aj70vv6k5v" path="res://sprites/characters/robinHood_ v1.0/robinHood_/walkRun_/lWalkRun_3.png" id="13_fniik"]
+[ext_resource type="Texture2D" uid="uid://cxjo81vxv75xc" path="res://sprites/characters/robinHood_ v1.0/robinHood_/idle_/lIdle_0.png" id="14_ick7e"]
+[ext_resource type="Texture2D" uid="uid://nca01ssug05f" path="res://sprites/characters/robinHood_ v1.0/robinHood_/idle_/lIdle_1.png" id="15_0fhuk"]
+[ext_resource type="Script" uid="uid://b74hdctowkpdm" path="res://characters/human/dead_state.gd" id="15_dtm8s"]
+[ext_resource type="Script" uid="uid://dr8bvnfebp76" path="res://addons/health_hitbox_hurtbox/health/health.gd" id="16_pxf71"]
+[ext_resource type="Texture2D" uid="uid://bn437bsycig06" path="res://sprites/characters/robinHood_ v1.0/robinHood_/idle_/lIdle_2.png" id="16_vulcs"]
+[ext_resource type="Texture2D" uid="uid://u50wo5kvea8" path="res://sprites/characters/robinHood_ v1.0/robinHood_/idle_/lIdle_3.png" id="17_4kjnu"]
+[ext_resource type="PackedScene" uid="uid://c73mqcr27bo0j" path="res://ui/life_bar.tscn" id="17_vty1r"]
+[ext_resource type="PackedScene" uid="uid://bwbdcoysm3bg3" path="res://ui/damage_number_spawner.tscn" id="18_4exun"]
+[ext_resource type="Script" uid="uid://bpcfrxqdungd7" path="res://characters/archer/archer_moving_state.gd" id="19_hqsyl"]
+[ext_resource type="Script" uid="uid://dfivm0aaor4oy" path="res://characters/archer/archer_attacking_state.gd" id="22_fniik"]
+[ext_resource type="PackedScene" uid="uid://cr8fmumx3dq7" path="res://characters/archer/arrow_projectile.tscn" id="23_ick7e"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7es7v"]
+radius = 15.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v43bu"]
+
+[sub_resource type="Animation" id="Animation_kncj3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("5_37wqm")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D/Sprite2D:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_7es7v"]
+resource_name = "die"
+length = 0.65
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("7_hqsyl"), ExtResource("8_vek4w"), ExtResource("9_fniik"), ExtResource("10_ick7e")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D/Sprite2D:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_7qixo"]
+resource_name = "run"
+length = 0.45
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("11_hqsyl"), ExtResource("12_vek4w"), ExtResource("13_fniik")]
+}
+
+[sub_resource type="Animation" id="Animation_g2pbw"]
+resource_name = "idle"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("14_ick7e"), ExtResource("15_0fhuk"), ExtResource("16_vulcs"), ExtResource("17_4kjnu")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_18hi7"]
+_data = {
+&"RESET": SubResource("Animation_kncj3"),
+&"die": SubResource("Animation_7es7v"),
+&"idle": SubResource("Animation_g2pbw"),
+&"run": SubResource("Animation_7qixo")
+}
+
+[node name="Archer" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_74182")
+stats = ExtResource("2_rwhsc")
+
+[node name="HitSoundPlayer" parent="." node_paths=PackedStringArray("health") instance=ExtResource("3_au1un")]
+health = NodePath("../Health")
+
+[node name="DelayedHitBox" parent="." node_paths=PackedStringArray("owner_health") instance=ExtResource("4_1pvse")]
+process_mode = 4
+collision_layer = 0
+collision_mask = 8
+owner_health = NodePath("../Health")
+delay_time = 0.3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DelayedHitBox"]
+shape = SubResource("CircleShape2D_7es7v")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+y_sort_enabled = true
+texture = ExtResource("5_37wqm")
+offset = Vector2(0, -9)
+
+[node name="Sprite2D" type="Sprite2D" parent="Sprite2D"]
+position = Vector2(-8, -3)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("6_vek4w")
+
+[node name="DamageComponent" parent="." node_paths=PackedStringArray("health") instance=ExtResource("6_yj6ch")]
+collision_layer = 0
+collision_mask = 8
+health = NodePath("../Health")
+
+[node name="HitBox" type="CollisionShape2D" parent="DamageComponent"]
+editor_description = "area where the entity is HIT, meaning THEY receive damage"
+position = Vector2(0, -5)
+shape = SubResource("CircleShape2D_v43bu")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_18hi7")
+}
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("13_40o6k")
+initial_state = NodePath("MovingState")
+metadata/_custom_type_script = "uid://di7mg0whufpf1"
+
+[node name="MovingState" type="Node" parent="StateMachine"]
+script = ExtResource("19_hqsyl")
+moving_treshold = 150.0
+
+[node name="DeadState" type="Node" parent="StateMachine"]
+script = ExtResource("15_dtm8s")
+
+[node name="AttackingState" type="Node" parent="StateMachine"]
+script = ExtResource("22_fniik")
+arrow_scene = ExtResource("23_ick7e")
+moving_treshold = 150.0
+
+[node name="AttackTimer" type="Timer" parent="StateMachine/AttackingState"]
+wait_time = 3.0
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("16_pxf71")
+current = 5
+max = 5
+revivable = false
+metadata/_custom_type_script = "uid://dr8bvnfebp76"
+
+[node name="LifeBar" parent="." node_paths=PackedStringArray("health") instance=ExtResource("17_vty1r")]
+offset_left = -12.0
+offset_top = 4.0
+offset_right = 13.0
+offset_bottom = 7.0
+bar_color = Color(0.981, 0.299484, 0.280299, 1)
+health = NodePath("../Health")
+
+[node name="HurtArea" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+
+[node name="HitBox" type="CollisionShape2D" parent="HurtArea"]
+editor_description = "area where the entity is HIT, meaning THEY receive damage"
+position = Vector2(0, -5)
+shape = SubResource("CircleShape2D_v43bu")
+
+[node name="DamageNumberSpawner" parent="." node_paths=PackedStringArray("health") instance=ExtResource("18_4exun")]
+position = Vector2(0, -16)
+health = NodePath("../Health")
+
+[connection signal="timeout" from="StateMachine/AttackingState/AttackTimer" to="StateMachine/AttackingState" method="_on_attack_timer_timeout"]
+[connection signal="died" from="Health" to="." method="_on_health_died"]

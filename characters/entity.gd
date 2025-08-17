@@ -31,6 +31,9 @@ func play_death_anim():
     anim_player.play("die")
     anim_player.animation_finished.connect(_on_death_anim_finished)
 
+func play_idle_anim():
+    $AnimationPlayer.play("idle")
+
 func _on_death_anim_finished(_anim_name : String):
     queue_free()
 
