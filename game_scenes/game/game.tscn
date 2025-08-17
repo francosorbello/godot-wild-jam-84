@@ -1,9 +1,10 @@
-[gd_scene load_steps=14 format=3 uid="uid://ddj106f5l4lyv"]
+[gd_scene load_steps=15 format=3 uid="uid://ddj106f5l4lyv"]
 
 [ext_resource type="PackedScene" uid="uid://dfntkwnfqrie6" path="res://characters/bee/bee_spawner.tscn" id="1_5pn16"]
 [ext_resource type="PackedScene" uid="uid://c0wsaseh164p8" path="res://characters/human/enemy_spawner.tscn" id="1_11oqc"]
 [ext_resource type="PackedScene" uid="uid://di88l2wdlic16" path="res://mouse_visuals/mouse_visuals.tscn" id="2_5pn16"]
 [ext_resource type="PackedScene" uid="uid://ccom57dmu2b0x" path="res://characters/human/human.tscn" id="2_11oqc"]
+[ext_resource type="PackedScene" uid="uid://cultvmy7vdjmu" path="res://cages/cage_spawner.tscn" id="3_tf6d3"]
 [ext_resource type="PackedScene" uid="uid://dpt8mupu22sv7" path="res://game_scenes/game/mouse_follower.tscn" id="4_alcup"]
 [ext_resource type="Script" uid="uid://c8v58d47x4yfs" path="res://game_scenes/game/spawn_path.gd" id="5_0xrv7"]
 [ext_resource type="PackedScene" uid="uid://bbapfxx4cv61w" path="res://maps/forest_1.tscn" id="5_alcup"]
@@ -29,6 +30,9 @@ z_index = -1
 position = Vector2(-501, -497)
 
 [node name="EnemySpawner" parent="YSORTED" node_paths=PackedStringArray("spawn_path") instance=ExtResource("1_11oqc")]
+spawn_path = NodePath("../../MouseFollower/PlayerCamera/SpawnPath")
+
+[node name="CageSpawner" parent="YSORTED" node_paths=PackedStringArray("spawn_path") instance=ExtResource("3_tf6d3")]
 spawn_path = NodePath("../../MouseFollower/PlayerCamera/SpawnPath")
 
 [node name="BeeSpawner" parent="YSORTED" instance=ExtResource("1_5pn16")]
@@ -63,6 +67,10 @@ curve = SubResource("Curve2D_alcup")
 script = ExtResource("5_0xrv7")
 
 [node name="SpawnPathFollow" type="PathFollow2D" parent="MouseFollower/PlayerCamera/SpawnPath"]
+position = Vector2(-272, 175)
+rotation = -1.5708
+
+[node name="SpawnPathFollow2" type="PathFollow2D" parent="MouseFollower/PlayerCamera/SpawnPath"]
 position = Vector2(-272, 175)
 rotation = -1.5708
 

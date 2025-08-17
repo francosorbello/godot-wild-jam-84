@@ -181,7 +181,6 @@ max = 10
 metadata/_custom_type_script = "uid://dr8bvnfebp76"
 
 [node name="DamageComponent" parent="." node_paths=PackedStringArray("health") instance=ExtResource("15_pj683")]
-process_mode = 4
 collision_layer = 0
 collision_mask = 4
 health = NodePath("../Health")

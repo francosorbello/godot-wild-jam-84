@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://cultvmy7vdjmu"]
+
+[ext_resource type="Script" uid="uid://djw82us62f8vk" path="res://cages/cage_spawner.gd" id="1_cv45j"]
+[ext_resource type="PackedScene" uid="uid://cn7c32jfw7x6i" path="res://cages/cage.tscn" id="2_7s372"]
+
+[node name="CageSpawner" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_cv45j")
+cage_scene = ExtResource("2_7s372")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 10.0
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -18,7 +18,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ly1xi")
-debug = true
 test_upgrades = Array[ExtResource("2_fmmo1")]([ExtResource("5_anel6")])
 
 [node name="Panel" type="Panel" parent="."]

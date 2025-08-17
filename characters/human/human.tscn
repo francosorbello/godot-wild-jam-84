@@ -88,6 +88,7 @@ stats = ExtResource("2_u8v5m")
 health = NodePath("../Health")
 
 [node name="DelayedHitBox" parent="." node_paths=PackedStringArray("owner_health") instance=ExtResource("18_7es7v")]
+process_mode = 4
 collision_layer = 0
 collision_mask = 8
 owner_health = NodePath("../Health")
