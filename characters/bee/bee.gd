@@ -3,6 +3,7 @@ extends Agent
 @onready var original_scale = $Sprite2D.scale
 
 var damage : int = 1
+signal true_dead
 
 func flip_to_target(target_pos : Vector2):
     # $Sprite2D.flip_h = target_pos.x > global_position.x
@@ -47,6 +48,7 @@ func _on_health_died(_entity:Node) -> void:
     $StateMachine.transition_to("DeadState")
     
 func _on_die_anim_finished(_anim_name : String):
+    true_dead.emit()
     queue_free()
 
 func get_health():

@@ -8,6 +8,10 @@ func _ready():
 
 func add_agent(agent : Agent):
     agents.append(agent)
+    agent.get_health().died.connect(_on_agent_death)
+
+func _on_agent_death(agent : Node):
+    unsuscribe(agent)
 
 func unsuscribe(agent : Agent):
     agents.erase(agent)

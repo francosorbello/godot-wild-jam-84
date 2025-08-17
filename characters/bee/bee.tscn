@@ -174,10 +174,11 @@ offset_bottom = 8.0
 bar_color = Color(0.178855, 0.693388, 0.00669845, 1)
 health = NodePath("../Health")
 
-[node name="Health" type="Node" parent="."]
+[node name="Health" type="Node" parent="." node_paths=PackedStringArray("entity")]
 script = ExtResource("14_k48hm")
 current = 10
 max = 10
+entity = NodePath("..")
 metadata/_custom_type_script = "uid://dr8bvnfebp76"
 
 [node name="DamageComponent" parent="." node_paths=PackedStringArray("health") instance=ExtResource("15_pj683")]

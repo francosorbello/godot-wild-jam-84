@@ -23,7 +23,7 @@ func pyhsics_update(delta: float):
 func find_target():
 	target = Global.agent_manager.get_random_agent()
 	if target:
-		target.died.connect(_on_target_died)
+		target.true_dead.connect(_on_target_died)
 
 func _on_target_died():
 	target = null

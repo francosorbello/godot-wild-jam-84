@@ -7,8 +7,9 @@ func _ready():
     Global.agent_manager.add_agent(self)
 
 func _exit_tree() -> void:
-    Global.agent_manager.unsuscribe(self)
-    died.emit()
+    # Global.agent_manager.unsuscribe(self)
+    # died.emit()
+    pass
 
 func add_effect(effect_scene : PackedScene):
     var effect_instance = effect_scene.instantiate()
