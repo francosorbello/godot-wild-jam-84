@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://ccom57dmu2b0x"]
+[gd_scene load_steps=23 format=3 uid="uid://ccom57dmu2b0x"]
 
 [ext_resource type="Script" uid="uid://bx4ir1i4c5yk0" path="res://characters/human/human.gd" id="1_8yfl4"]
 [ext_resource type="Texture2D" uid="uid://dmc5llmln1xb7" path="res://sprites/characters/dungeonSprites_ v1.4/mHero_/walkRun_/lWalkRun_0.png" id="1_h3nk5"]
@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://c73mqcr27bo0j" path="res://ui/life_bar.tscn" id="10_plgea"]
 [ext_resource type="Texture2D" uid="uid://conp4ohia2hqi" path="res://sprites/characters/dungeonSprites_ v1.4/mHero_/death_/lDeath_3.png" id="10_vabrt"]
 [ext_resource type="Script" uid="uid://b74hdctowkpdm" path="res://characters/human/dead_state.gd" id="13_srwar"]
+[ext_resource type="PackedScene" uid="uid://bwbdcoysm3bg3" path="res://ui/damage_number_spawner.tscn" id="17_vabrt"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_v43bu"]
 
@@ -136,5 +137,9 @@ collision_mask = 0
 editor_description = "area where the entity is HIT, meaning THEY receive damage"
 position = Vector2(0, -5)
 shape = SubResource("CircleShape2D_v43bu")
+
+[node name="DamageNumberSpawner" parent="." node_paths=PackedStringArray("health") instance=ExtResource("17_vabrt")]
+position = Vector2(0, -16)
+health = NodePath("../Health")
 
 [connection signal="died" from="Health" to="." method="_on_health_died"]

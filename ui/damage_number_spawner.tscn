@@ -4,5 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://cb52j27pi5q4n" path="res://ui/damage_number.tscn" id="2_qth1j"]
 
 [node name="DamageNumberSpawner" type="Marker2D"]
+z_index = 2
 script = ExtResource("1_roktn")
 damage_number_scene = ExtResource("2_qth1j")

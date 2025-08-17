@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://52vi72up1cnb"]
+
+[ext_resource type="Script" uid="uid://canma8oixax87" path="res://characters/damage_area_draw.gd" id="1_1i1gi"]
+
+[node name="DamageAreaDraw" type="Node2D"]
+script = ExtResource("1_1i1gi")

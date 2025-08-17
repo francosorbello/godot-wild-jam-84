@@ -36,3 +36,6 @@ func _on_health_died(_entity:Node) -> void:
     
 func _on_die_anim_finished(_anim_name : String):
     queue_free()
+
+func get_health():
+    return $Health
